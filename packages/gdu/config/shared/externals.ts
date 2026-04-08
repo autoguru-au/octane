@@ -29,7 +29,7 @@ export const getReactVersion = () => getInstalledVersion('react', '19');
 export const getDataDogVersion = () =>
 	getInstalledVersion('@datadog/browser-rum', '6.23.0');
 
-const EXTERNALS_BASE = '/_shared/externals';
+export const EXTERNALS_BASE = '/_shared/externals';
 
 export interface GetExternalsOptions {
 	standalone?: boolean;
