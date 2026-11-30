@@ -90,21 +90,26 @@ export const getExternals = ({
 // out the getExternals above. Then remove the copyExternalsToOutput() calls
 // from buildSPA.ts and buildSPA-vite.ts. Rebuild and redeploy all MFEs.
 //
-// export const getExternals = (standalone?: boolean) => {
+// import { ESM_CDN_BASE } from './cdn';
+//
+// export const getExternals = ({
+// 	standalone,
+// }: GetExternalsOptions = {}): ExternalsMap => {
+// 	if (standalone) return {};
+//
 // 	const reactVersion = getReactVersion();
 // 	const datadogVersion = getDataDogVersion();
-// 	return standalone
-// 		? {}
-// 		: {
-// 				react: `https://esm.sh/react@${reactVersion}`,
-// 				'react-dom': `https://esm.sh/react-dom@${reactVersion}`,
-// 				'react-dom/client': `https://esm.sh/react-dom@${reactVersion}/client`,
-// 				'react/jsx-runtime': `https://esm.sh/react@${reactVersion}/jsx-runtime`,
-// 				'react/jsx-dev-runtime': `https://esm.sh/react@${reactVersion}/jsx-runtime`,
-// 				'@datadog/browser-rum': `https://esm.sh/@datadog/browser-rum@${datadogVersion}`,
-// 				'@datadog/browser-rum-react': `https://esm.sh/@datadog/browser-rum-react@${datadogVersion}`,
-// 				'@datadog/browser-logs': `https://esm.sh/@datadog/browser-logs@${datadogVersion}`,
-// 			};
+//
+// 	return {
+// 		react: `${ESM_CDN_BASE}/react@${reactVersion}`,
+// 		'react-dom': `${ESM_CDN_BASE}/react-dom@${reactVersion}`,
+// 		'react-dom/client': `${ESM_CDN_BASE}/react-dom@${reactVersion}/client`,
+// 		'react/jsx-runtime': `${ESM_CDN_BASE}/react@${reactVersion}/jsx-runtime`,
+// 		'react/jsx-dev-runtime': `${ESM_CDN_BASE}/react@${reactVersion}/jsx-runtime`,
+// 		'@datadog/browser-rum': `${ESM_CDN_BASE}/@datadog/browser-rum@${datadogVersion}`,
+// 		'@datadog/browser-rum-react': `${ESM_CDN_BASE}/@datadog/browser-rum-react@${datadogVersion}`,
+// 		'@datadog/browser-logs': `${ESM_CDN_BASE}/@datadog/browser-logs@${datadogVersion}`,
+// 	};
 // };
 
 export const getPublicPath = ({
