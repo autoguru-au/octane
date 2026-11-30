@@ -39,13 +39,13 @@ import type { VitePlugin } from '../types';
 export function rolldownExternalShim(
 	externals: Record<string, string>,
 ): VitePlugin {
-	const externalUrls = Object.values(externals);
+	const externalEntries = Object.entries(externals);
 
-	if (externalUrls.length === 0) {
+	if (externalEntries.length === 0) {
 		return { name: 'rolldown-external-shim' };
 	}
 
-	const shim = buildShimSource(externalUrls);
+	const shim = buildShimSource(externalEntries);
 
 	return {
 		name: 'rolldown-external-shim',
@@ -71,11 +71,15 @@ export function rolldownExternalShim(
 	};
 }
 
-function buildShimSource(externalUrls: string[]): string {
-	const preloads = externalUrls
+function buildShimSource(externalEntries: Array<[string, string]>): string {
+	// Pre-load each external and cache by BOTH its URL (for ESM import()
+	// resolution) AND its bare specifier (for Rolldown's CJS require()
+	// wrappers, which may pass bare specifiers instead of the
+	// paths-rewritten URL).
+	const preloads = externalEntries
 		.map(
-			(url) =>
-				`import(${JSON.stringify(url)}).then(function(m){__xrc[${JSON.stringify(url)}]=m}).catch(function(e){console.error("[rolldown-shim] Failed:",${JSON.stringify(url)},e)})`,
+			([bare, url]) =>
+				`import(${JSON.stringify(url)}).then(function(m){__xrc[${JSON.stringify(url)}]=m;__xrc[${JSON.stringify(bare)}]=m}).catch(function(e){console.error("[rolldown-shim] Failed:",${JSON.stringify(url)},e)})`,
 		)
 		.join(',');
 

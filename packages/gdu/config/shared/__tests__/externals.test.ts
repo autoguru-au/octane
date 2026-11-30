@@ -1,4 +1,4 @@
-import { getExternals } from '../externals';
+import { EXTERNALS_BASE, getExternals } from '../externals';
 
 const EXPECTED_KEYS = [
 	'react',
@@ -11,7 +11,7 @@ const EXPECTED_KEYS = [
 	'@datadog/browser-logs',
 ];
 
-const CDN_PREFIX = 'https://esm.autoguru.com/';
+const CDN_PREFIX = `${EXTERNALS_BASE}/`;
 
 describe('getExternals', () => {
 	it('emits the eight expected specifier keys', () => {
@@ -21,14 +21,17 @@ describe('getExternals', () => {
 		);
 	});
 
-	it('routes every URL through the self-hosted esm CDN', () => {
+	it('routes every URL through the self-hosted externals base', () => {
 		const externals = getExternals() as Record<string, string>;
 		for (const [specifier, url] of Object.entries(externals)) {
 			expect(url.startsWith(CDN_PREFIX)).toBe(true);
-			// Defensive: no stray esm.sh URLs left over.
+			// Defensive: no stray third-party CDN URLs left over.
 			expect(url).not.toContain('esm.sh');
+			expect(url).not.toContain('esm.autoguru.com');
 			// Each URL must encode a versioned package.
 			expect(url).toMatch(/@\d/);
+			// Externals are served as pre-built .mjs bundles.
+			expect(url.endsWith('.mjs')).toBe(true);
 			expect(specifier.length).toBeGreaterThan(0);
 		}
 	});
