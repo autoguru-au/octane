@@ -294,7 +294,7 @@ export const runSPAVite = async (guruConfig: GuruConfig, isDebug: boolean) => {
 		server: {
 			port: guruConfig.port,
 			strictPort: true,
-			host: '0.0.0.0',
+			host: 'localhost',
 			cors: true,
 			hmr: {
 				overlay: true,
@@ -401,25 +401,15 @@ export const runSPAVite = async (guruConfig: GuruConfig, isDebug: boolean) => {
 
 	await server.listen();
 
-	let networkAddress = '<network-address>';
-	try {
-		networkAddress = require('ip').address();
-	} catch {
-		// ip package not available
-	}
 	const resolvedUrls = server.resolvedUrls;
 	const localUrl =
 		resolvedUrls?.local?.[0] ?? `http://localhost:${guruConfig.port}/`;
-	const networkUrl =
-		resolvedUrls?.network?.[0] ??
-		`http://${networkAddress}:${guruConfig.port}/`;
 
 	console.log(dedent`
 
 		You can now view ${bold(getProjectName())} in the browser.
 
 		  Local:            ${blue(localUrl)}
-		  On Your Network:  ${blue(networkUrl)}
 
 		Note that the development build is not optimised.
 		To create a production build, use ${cyan('bun run build')}.
