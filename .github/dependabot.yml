@@ -30,8 +30,3 @@ updates:
               update-types:
                   - 'minor'
                   - 'patch'
-      ignore:
-          # v2 only works with Changesets CLI v3, which needs Node 22. The release
-          # workflow runs on main only, so a pull request would pass and then break releases.
-          - dependency-name: 'changesets/action'
-            update-types: ['version-update:semver-major']
