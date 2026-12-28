@@ -76,7 +76,7 @@ function getPackages() {
 			const pkg = require(`./${item}`);
 
 			return {
-				folder: path.parse(item).dir,
+				folder: path.posix.dirname(item.replaceAll('\\', '/')),
 				name: pkg.name,
 				description: pkg.description,
 			};

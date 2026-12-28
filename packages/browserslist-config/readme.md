@@ -32,4 +32,4 @@ To keep us up to date:
 
 ### Support
 
-[browserl.ist](https://browserl.ist/?q=%3E%200.50%25%20in%20au,%20last%202%20chrome%20versions,%20not%20chrome%20%3C%2069,%20last%202%20firefox%20versions,%20last%204%20opera%20versions,%20edge%20%3E=%2017,%20safari%20%3E=%2011,%20not%20ios_saf%20%3C%2011,%20samsung%20%3E=%206,%20not%20samsung%20%3C=%204,%20and_chr%20%3E%2056,%20and_ff%20%3E=%2064,%20not%20ie%2011,%20not%20op_mini%20all,%20not%20dead)
+[browserl.ist](https://browserl.ist/?q=last%204%20chrome%20versions,%20last%204%20firefox%20versions,%20last%204%20opera%20versions,%20last%204%20edge%20versions,%20last%2010%20safari%20versions,%20last%204%20samsung%20versions,%20last%204%20and_chr%20versions,%20last%204%20and_ff%20versions,%20not%20ie%2011,%20not%20op_mini%20all,%20last%201%20year,%20not%20dead)
