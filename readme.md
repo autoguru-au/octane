@@ -1,49 +1,53 @@
 # Octane
 
-[![lerna](https://img.shields.io/badge/maintained%20with-lerna-cc00ff.svg?style=flat-square)](https://lernajs.io/)
 [![Styled with Prettier](https://img.shields.io/badge/styled%20with-prettier-ff69b4.svg?style=flat-square)](https://github.com/prettier/prettier)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)
 
 > A collection of packages for TypeScript/JavaScript projects at
 > [AutoGuru](https://www.autoguru.com.au/).
 
-## Usage
+## Packages
 
-The project is maintained as a monorepo which composes a wide array of npm
-packages, each package has it's own readme that document its own usage.
+| Package                                                        | Description                                                    | Version                                                                                                                                                   |
+| -------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`@autoguru/babel-preset`](packages/babel-preset)              | AutoGuru's org-wide Babel preset                               | [![npm version](https://img.shields.io/npm/v/@autoguru/babel-preset.svg?style=flat-square)](https://npmjs.org/package/@autoguru/babel-preset)             |
+| [`@autoguru/eslint-plugin`](packages/eslint-plugin)            | AutoGuru's shareable eslint config and custom plugins          | [![npm version](https://img.shields.io/npm/v/@autoguru/eslint-plugin.svg?style=flat-square)](https://npmjs.org/package/@autoguru/eslint-plugin)           |
+| [`@autoguru/jest-preset`](packages/jest-preset)                | AutoGuru's generic Jest preset                                 | [![npm version](https://img.shields.io/npm/v/@autoguru/jest-preset.svg?style=flat-square)](https://npmjs.org/package/@autoguru/jest-preset)               |
+| [`@autoguru/tsconfig`](packages/tsconfig)                      | AutoGuru's TypeScript shared config                            | [![npm version](https://img.shields.io/npm/v/@autoguru/tsconfig.svg?style=flat-square)](https://npmjs.org/package/@autoguru/tsconfig)                     |
+| [`@autoguru/utilities`](packages/utilities)                    | A collection of smallish things that help AutoGuru write code. | [![npm version](https://img.shields.io/npm/v/@autoguru/utilities.svg?style=flat-square)](https://npmjs.org/package/@autoguru/utilities)                   |
+| [`browserslist-config-autoguru`](packages/browserslist-config) | AutoGuru's org-wide browserslist config                        | [![npm version](https://img.shields.io/npm/v/browserslist-config-autoguru.svg?style=flat-square)](https://npmjs.org/package/browserslist-config-autoguru) |
+| [`create-guru`](packages/create-guru)                          | Create a GDU project                                           | [![npm version](https://img.shields.io/npm/v/create-guru.svg?style=flat-square)](https://npmjs.org/package/create-guru)                                   |
+| [`gdu`](packages/gdu)                                          | AutoGuru's development toolkit                                 | [![npm version](https://img.shields.io/npm/v/gdu.svg?style=flat-square)](https://npmjs.org/package/gdu)                                                   |
+| [`renovate-config-autoguru`](packages/renovate-config)         | AutoGuru's org-wide Renovate config                            | [![npm version](https://img.shields.io/npm/v/renovate-config-autoguru.svg?style=flat-square)](https://npmjs.org/package/renovate-config-autoguru)         |
 
-## Claude Code Review
+## Development
 
-This repository uses Claude Code for AI-powered code reviews on pull requests.
-The Claude Code workflow automatically reviews all pull requests and provides
-intelligent feedback and suggestions.
+This is a [Bun](https://bun.sh/) workspace monorepo. [Nx](https://nx.dev/) runs
+the builds and [Changesets](https://github.com/changesets/changesets) handles
+versions and releases. The Bun and Node versions to use are in `package.json`,
+under `packageManager` and `volta`.
 
-### Features
+| Command             | What it does                                                |
+| ------------------- | ----------------------------------------------------------- |
+| `bun install`       | Installs dependencies                                       |
+| `bun run build:all` | Builds every package                                        |
+| `bun run test`      | Runs the tests                                              |
+| `bun run lint`      | Lints the packages and fixes what it can                    |
+| `bun run format`    | Formats the repo with Prettier                              |
+| `bun run generate`  | Regenerates this readme from `templates/root_readme.hbs.md` |
 
-- 🤖 Automated AI-powered code reviews on every PR
-- 🔍 Consistent code quality checks
-- 💡 Intelligent suggestions for improvements
-- ⚡ Faster review cycles
+## Releasing
 
-### Configuration
+1. Run `bun run changeset` in your branch and commit the file it creates.
+2. Once your PR merges, a "Version Packages" PR is opened or updated with the
+   new versions and changelogs.
+3. Merging that PR publishes the packages to npm and creates the GitHub
+   releases.
 
-The workflow is configured in `.github/workflows/claude-code-review.yml` and
-requires the `ANTHROPIC_API_KEY` repository secret to be set.
+## Claude
 
-### Index
-
-| package                                                                 |                                                                                                                                                                                                     |
-| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`@autoguru/babel-preset`](packages/babel-preset)                       | [![npm version](http://img.shields.io/npm/v/@autoguru/babel-preset.svg?style=flat-square)](https://npmjs.org/package/@autoguru/babel-preset 'View @autoguru/babel-preset on npm')                   |
-| [`@autoguru/commitlint-config`](packages/commitlint-config)             | [![npm version](http://img.shields.io/npm/v/@autoguru/commitlint-config.svg?style=flat-square)](https://npmjs.org/package/@autoguru/commitlint-config 'View @autoguru/commitlint-config on npm')    |
-| [`@autoguru/eslint-plugin`](packages/eslint-plugin)                     | [![npm version](http://img.shields.io/npm/v/@autoguru/eslint-plugin.svg?style=flat-square)](https://npmjs.org/package/@autoguru/eslint-plugin 'View @autoguru/eslint-plugin on npm')                |
-| [`@autoguru/jest-preset`](packages/jest-preset)                         | [![npm version](http://img.shields.io/npm/v/@autoguru/jest-preset.svg?style=flat-square)](https://npmjs.org/package/@autoguru/jest-preset 'View @autoguru/jest-preset on npm')                      |
-| [`@autoguru/tsconfig`](packages/tsconfig)                               | [![npm version](http://img.shields.io/npm/v/@autoguru/tsconfig.svg?style=flat-square)](https://npmjs.org/package/@autoguru/tsconfig 'View @autoguru/tsconfig on npm')                               |
-| [`@autoguru/utilities`](packages/utilities)                             | [![npm version](http://img.shields.io/npm/v/@autoguru/utilities.svg?style=flat-square)](https://npmjs.org/package/@autoguru/utilities 'View @autoguru/utilities on npm')                            |
-| [`browserslist-config-autoguru`](packages/browserslist-config-autoguru) | [![npm version](http://img.shields.io/npm/v/browserslist-config-autoguru.svg?style=flat-square)](https://npmjs.org/package/browserslist-config-autoguru 'View browserslist-config-autoguru on npm') |
-| [`create-guru`](packages/create-guru)                                   | [![npm version](http://img.shields.io/npm/v/create-guru.svg?style=flat-square)](https://npmjs.org/package/create-guru 'View create-guru on npm')                                                    |
-| [`gdu`](packages/gdu)                                                   | [![npm version](http://img.shields.io/npm/v/gdu.svg?style=flat-square)](https://npmjs.org/package/gdu 'View gdu on npm')                                                                            |
-| [`renovate-config-autoguru`](packages/renovate-config)                  | [![npm version](http://img.shields.io/npm/v/renovate-config-autoguru.svg?style=flat-square)](https://npmjs.org/package/renovate-config-autoguru 'View renovate-config-autoguru on npm')             |
+Mention `@claude` in an issue, a PR comment or a review to ask Claude for help.
+The Claude Code Review workflow is started by hand from the Actions tab.
 
 ## License
 
