@@ -1,5 +1,14 @@
 # gdu
 
+## 14.0.0
+
+### Major Changes
+
+- f736446: build(AG-21664): require Node.js 22.12 or later
+
+    Node.js 20 stopped receiving security fixes in April 2026, so it is no
+    longer supported. Use Node.js 24 where you can.
+
 ## 13.24.0
 
 ### Minor Changes
@@ -104,7 +113,7 @@
     The emitted seed now merges into any existing global rather than replacing
     it:
 
-            globalThis.__MFE_ENV__=Object.assign(globalThis.__MFE_ENV__||{},{...});
+              globalThis.__MFE_ENV__=Object.assign(globalThis.__MFE_ENV__||{},{...});
 
     - The first seed on a page is unchanged. The global starts undefined, `||{}`
       seeds a fresh object, and the resulting `__MFE_ENV__` is identical to

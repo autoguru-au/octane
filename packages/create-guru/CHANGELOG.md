@@ -1,5 +1,12 @@
 # create-guru
 
+## 14.0.0
+
+### Patch Changes
+
+- Updated dependencies [f736446]
+    - gdu@14.0.0
+
 ## 13.0.0
 
 ### Patch Changes
